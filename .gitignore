@@ -1,0 +1,66 @@
+
+# =====================================
+# Build directories
+# =====================================
+build/
+cmake-build-*/
+out/
+
+# =====================================
+# CMake generated files
+# =====================================
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+build.ninja
+.ninja_deps
+.ninja_log
+compile_commands.json
+
+# =====================================
+# Compiled binaries and libraries
+# =====================================
+*.o
+*.obj
+*.a
+*.dylib
+*.so
+*.dll
+*.exe
+*.app
+
+# =====================================
+# GoogleTest / FetchContent
+# =====================================
+# GoogleTest is downloaded inside build/_deps,
+# which is already ignored by build/
+
+# =====================================
+# macOS
+# =====================================
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# =====================================
+# Editors
+# =====================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =====================================
+# Debugging
+# =====================================
+*.dSYM/
+core
+core.*
+
+# =====================================
+# Temporary files
+# =====================================
+*.tmp
+*.log
