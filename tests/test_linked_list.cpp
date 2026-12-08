@@ -181,3 +181,109 @@ TEST(LinkedListTest, RemoveValueMoreOccurence) {
 	EXPECT_EQ(list.size(), 1);
 	EXPECT_EQ(list.get(0), 20);
 }
+
+TEST(LinkedListTest, RemoveIndexZero) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(20);
+	list.append(10);
+
+	list.removeAt(0);
+
+	EXPECT_EQ(list.size(), 2);
+	EXPECT_EQ(list.get(0), 20);
+	EXPECT_EQ(list.get(1), 10);
+}
+
+TEST(LinkedListTest, RemoveIndexMiddle) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(20);
+	list.append(10);
+
+	list.removeAt(1);
+
+	EXPECT_EQ(list.size(), 2);
+	EXPECT_EQ(list.get(0), 10);
+	EXPECT_EQ(list.get(1), 10);
+}
+
+TEST(LinkedListTest, RemoveIndexLast) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(20);
+	list.append(10);
+
+	list.removeAt(2);
+
+	EXPECT_EQ(list.size(), 2);
+	EXPECT_EQ(list.get(0), 10);
+	EXPECT_EQ(list.get(1), 20);
+}
+
+TEST(LinkedListTest, RemoveIndexOutOfRange) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(20);
+	list.append(10);
+
+	list.removeAt(3);
+
+	EXPECT_EQ(list.size(), 3);
+	EXPECT_EQ(list.get(0), 10);
+	EXPECT_EQ(list.get(1), 20);
+	EXPECT_EQ(list.get(2), 10);
+}
+
+TEST(LinkedListTest, RemoveIndexEmptyList) {
+	LinkedList list;
+
+	list.removeAt(0);
+
+	EXPECT_EQ(list.size(), 0);
+}
+
+// ============================================
+// InsertAt and get
+// ============================================
+
+TEST(LinkedListTest, InsertIndexZero) {
+	LinkedList list;
+
+	list.insertAt(0, 10);
+
+	EXPECT_EQ(list.size(), 1);
+	EXPECT_TRUE(list.search(10));
+
+	list.removeAt(0);
+
+	EXPECT_EQ(list.size(), 0);
+}
+
+TEST(LinkedListTest, InsertIndexMiddle) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(30);
+
+	list.insertAt(1, 20);
+
+	EXPECT_EQ(list.size(), 3);
+	EXPECT_TRUE(list.search(20));
+}
+
+TEST(LinkedListTest, InsertIndexMiddle) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(30);
+
+	list.insertAt(1, 20);
+
+	EXPECT_EQ(list.size(), 3);
+	EXPECT_TRUE(list.search(20));
+}
