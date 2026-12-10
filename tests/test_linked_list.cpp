@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include "LinkedList.hpp"
+#include <stdexcept>
 
 // Empty list
 TEST(LinkedListTest, StartsEmpty) {
@@ -258,6 +259,7 @@ TEST(LinkedListTest, InsertIndexZero) {
 
 	EXPECT_EQ(list.size(), 1);
 	EXPECT_TRUE(list.search(10));
+	EXPECT_EQ(list.get(0), 10);
 
 	list.removeAt(0);
 
@@ -274,16 +276,82 @@ TEST(LinkedListTest, InsertIndexMiddle) {
 
 	EXPECT_EQ(list.size(), 3);
 	EXPECT_TRUE(list.search(20));
+	EXPECT_EQ(list.get(0), 10);
+	EXPECT_EQ(list.get(1), 20);
+	EXPECT_EQ(list.get(2), 30);
 }
 
-TEST(LinkedListTest, InsertIndexMiddle) {
+TEST(LinkedListTest, InsertIndexEnd) {
 	LinkedList list;
 
 	list.append(10);
 	list.append(30);
 
-	list.insertAt(1, 20);
+	list.insertAt(list.size(), 20);
 
 	EXPECT_EQ(list.size(), 3);
 	EXPECT_TRUE(list.search(20));
+}
+
+TEST(LinkedListTest, InsertIndexOutOfRange) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(30);
+
+	EXPECT_THROW(list.insertAt(3, 20), std::out_of_range);
+
+	EXPECT_EQ(list.size(), 2);
+	EXPECT_EQ(list.get(0), 10);
+    EXPECT_EQ(list.get(1), 30);
+}
+
+// Get
+
+TEST(LinkedListTest, GetFirstElement) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(20);
+	list.append(30);
+
+    EXPECT_EQ(list.get(0), 10);
+	EXPECT_EQ(list.get(1), 20);
+}
+
+TEST(LinkedListTest, GetMiddleElement) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(20);
+	list.append(30);
+
+	EXPECT_EQ(list.get(0), 10);
+	EXPECT_EQ(list.get(1), 20);
+	EXPECT_EQ(list.get(2), 30);
+}
+
+TEST(LinkedListTest, GetLastElement) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(30);
+
+	EXPECT_EQ(list.get(1), 30);
+}
+
+TEST(LinkedListTest, GetFromEmptyList) {
+	LinkedList list;
+
+	EXPECT_THROW(list.get(0), std::out_of_range);
+
+}
+
+TEST(LinkedListTest, GetIndexOutOfRange) {
+	LinkedList list;
+
+	list.append(10);
+	list.append(30);
+
+	EXPECT_THROW(list.get(2), std::out_of_range);
 }
