@@ -355,3 +355,183 @@ TEST(LinkedListTest, GetIndexOutOfRange) {
 
 	EXPECT_THROW(list.get(2), std::out_of_range);
 }
+
+// ============================================
+// Reverse()
+// ============================================
+
+TEST(LinkedListTest, ReverseEmptyList) {
+    LinkedList list;
+
+    list.reverse();
+
+    EXPECT_EQ(list.size(), 0);
+}
+
+TEST(LinkedListTest, ReverseSingleElement) {
+    LinkedList list;
+
+    list.append(10);
+    list.reverse();
+
+    EXPECT_EQ(list.size(), 1);
+    EXPECT_EQ(list.get(0), 10);
+}
+
+TEST(LinkedListTest, ReverseTwoElements) {
+    LinkedList list;
+
+    list.append(10);
+    list.append(20);
+    list.reverse();
+
+    EXPECT_EQ(list.size(), 2);
+    EXPECT_EQ(list.get(0), 20);
+    EXPECT_EQ(list.get(1), 10);  
+}
+
+TEST(LinkedListTest, ReverseMultipleElements) {
+    LinkedList list;
+
+    list.append(10);
+    list.append(20);
+    list.append(30);
+    list.reverse();
+
+    EXPECT_EQ(list.size(), 3);
+    EXPECT_EQ(list.get(0), 30);
+    EXPECT_EQ(list.get(1), 20);
+    EXPECT_EQ(list.get(2), 10); 
+}
+
+TEST(LinkedListTest, ReverseTwice) {
+    LinkedList list;
+
+    list.append(10);
+    list.append(20);
+    list.append(30);
+    list.reverse();
+    list.reverse();
+
+    EXPECT_EQ(list.size(), 3);
+    EXPECT_EQ(list.get(0), 10);
+    EXPECT_EQ(list.get(1), 20);
+    EXPECT_EQ(list.get(2), 30); 
+}
+
+// ============================================
+// Clear()
+// ============================================
+
+TEST(LinkedListTest, ClearEmptyList) {
+    LinkedList list;
+
+    list.clear();
+
+    EXPECT_EQ(list.size(), 0);
+}
+
+TEST(LinkedListTest, ClearSingleElement) {
+    LinkedList list;
+
+    list.append(10);
+    list.clear();
+
+    EXPECT_EQ(list.size(), 0);
+}
+
+TEST(LinkedListTest, ClearMultipleElement) {
+    LinkedList list;
+
+    list.append(10);
+    list.append(20);
+    list.append(30);
+    list.clear();
+
+    EXPECT_EQ(list.size(), 0);
+}
+
+TEST(LinkedListTest, ClearTwice) {
+    LinkedList list;
+
+    list.append(10);
+    list.clear();
+    list.clear();
+
+    EXPECT_EQ(list.size(), 0);
+}
+
+TEST(LinkedListTest, AppendAfterClear) {
+    LinkedList list;
+
+    list.append(10);
+    list.clear();
+    list.append(20);
+
+    EXPECT_EQ(list.size(), 1);
+    EXPECT_EQ(list.get(0), 20);
+}
+
+// ============================================
+// Copy Constructor
+// ============================================
+
+TEST(LinkedListTest, CopyConstructorEmptyList) {
+    LinkedList original;
+
+    LinkedList copy(original);
+
+    EXPECT_EQ(original.size(), 0);
+
+    EXPECT_EQ(copy.size(), 0);
+}
+
+TEST(LinkedListTest, CopyConstructorSingleElement) {
+    LinkedList original;
+
+    original.append(10);
+
+    LinkedList copy(original);
+
+    EXPECT_EQ(original.size(), 1);
+    EXPECT_EQ(original.get(0), 10);
+    
+    EXPECT_EQ(copy.size(), 1);
+    EXPECT_EQ(copy.get(0), 10);
+}
+
+TEST(LinkedListTest, CopyConstructorMultipleElements) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+
+    LinkedList copy(original);
+
+    EXPECT_EQ(original.size(), 2);
+    EXPECT_EQ(original.get(0), 10);
+    EXPECT_EQ(original.get(1), 20);
+
+    EXPECT_EQ(copy.size(), 2);
+    EXPECT_EQ(copy.get(0), 10);
+    EXPECT_EQ(copy.get(1), 20);
+}
+
+// Modifying the copy does not modify the original
+TEST(LinkedListTest, CopyConstructorIndependence) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+
+    LinkedList copy(original);
+    copy.reverse();
+
+    EXPECT_EQ(original.size(), 2);
+    EXPECT_EQ(original.get(0), 10);
+    EXPECT_EQ(original.get(1), 20);
+
+    EXPECT_EQ(copy.size(), 2);
+    EXPECT_EQ(copy.get(0), 20);
+    EXPECT_EQ(copy.get(1), 10);
+}
