@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "LinkedList.hpp"
 #include <stdexcept>
+#include <utility>
 
 // Empty list
 TEST(LinkedListTest, StartsEmpty) {
@@ -534,4 +535,188 @@ TEST(LinkedListTest, CopyConstructorIndependence) {
     EXPECT_EQ(copy.size(), 2);
     EXPECT_EQ(copy.get(0), 20);
     EXPECT_EQ(copy.get(1), 10);
+}
+
+// ============================================
+// Copy Assignment operator
+// ============================================
+
+TEST(LinkedListTest, CopyAssignmentEmptyList) {
+    LinkedList original;
+
+    LinkedList copy;
+    copy = original;
+
+    EXPECT_EQ(original.size(), 0);
+
+    EXPECT_EQ(copy.size(), 0);
+}
+
+TEST(LinkedListTest, CopyAssignmentToEmptyList) {
+    LinkedList original;
+
+    original.append(10);
+
+    LinkedList copy;
+
+    copy = original;
+
+    EXPECT_EQ(original.size(), 1);
+    EXPECT_EQ(original.get(0), 10);
+    
+    EXPECT_EQ(copy.size(), 1);
+    EXPECT_EQ(copy.get(0), 10);
+}
+
+TEST(LinkedListTest, CopyAssignmentNotEmptyList) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+
+    LinkedList copy;
+
+    copy.append(30);
+    copy.append(40);
+
+    copy = original;
+
+    EXPECT_EQ(original.size(), 2);
+    EXPECT_EQ(original.get(0), 10);
+    EXPECT_EQ(original.get(1), 20);
+
+    EXPECT_EQ(copy.size(), 2);
+    EXPECT_EQ(copy.get(0), 10);
+    EXPECT_EQ(copy.get(1), 20);
+}
+
+// Modifying the copy does not modify the original
+TEST(LinkedListTest, CopyAssignmentFromEmptyList) {
+    LinkedList original;
+
+    LinkedList copy;
+    copy.append(10);
+    copy.append(20);
+
+    copy = original;
+
+    EXPECT_EQ(original.size(), 0);
+
+    EXPECT_EQ(copy.size(), 0);
+}
+
+TEST(LinkedListTest, CopyAssignmentIndependence) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+
+    LinkedList copy;
+    copy = original;
+    copy.append(30);
+    
+
+    EXPECT_EQ(original.size(), 2);
+    EXPECT_EQ(original.get(0), 10);
+    EXPECT_EQ(original.get(1), 20);
+
+    EXPECT_EQ(copy.size(), 3);
+    EXPECT_EQ(copy.get(0), 10);
+    EXPECT_EQ(copy.get(1), 20);
+    EXPECT_EQ(copy.get(2), 30);
+}
+
+TEST(LinkedListTest, CopyAssignmentSelfAssignment) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+
+    original = original;
+
+    EXPECT_EQ(original.size(), 2);
+    EXPECT_EQ(original.get(0), 10);
+    EXPECT_EQ(original.get(1), 20);
+}
+
+// ============================================
+// MOVE CONSTRUCTOR
+// ============================================
+
+TEST(LinkedListTest, MoveConstructorEmptyList) {
+    LinkedList original;
+
+    LinkedList moved(std::move(original));
+
+    EXPECT_EQ(original.size(), 0);
+
+    EXPECT_EQ(moved.size(), 0);
+}
+
+TEST(LinkedListTest, MoveConstructorSingleElement) {
+    LinkedList original;
+
+    original.append(10);
+
+    LinkedList moved(std::move(original));
+
+    EXPECT_EQ(original.size(), 0);
+
+    EXPECT_EQ(moved.size(), 1);
+    EXPECT_EQ(moved.get(0), 10);
+}
+
+TEST(LinkedListTest, MoveConstructorMultipleElements) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+    original.append(30);
+
+    LinkedList moved(std::move(original));
+
+    EXPECT_EQ(original.size(), 0);
+
+    EXPECT_EQ(moved.size(), 3);
+    EXPECT_EQ(moved.get(0), 10);
+    EXPECT_EQ(moved.get(1), 20);
+    EXPECT_EQ(moved.get(2), 30);
+}
+
+TEST(LinkedListTest, MoveConstructorSourceReuse) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+
+    LinkedList moved(std::move(original));
+
+    EXPECT_EQ(original.size(), 0);
+
+    original.append(30);
+
+    EXPECT_EQ(original.size(), 1);
+    EXPECT_EQ(original.get(0), 30);
+
+    EXPECT_EQ(moved.size(), 2);
+    EXPECT_EQ(moved.get(0), 10);
+    EXPECT_EQ(moved.get(1), 20);
+}
+
+TEST(LinkedListTest, MoveConstructorDestinationReuse) {
+    LinkedList original;
+
+    original.append(10);
+    original.append(20);
+
+    LinkedList moved(std::move(original));
+
+    moved.append(30);
+
+    EXPECT_EQ(original.size(), 0);
+
+    EXPECT_EQ(moved.size(), 3);
+    EXPECT_EQ(moved.get(0), 10);
+    EXPECT_EQ(moved.get(1), 20);
+    EXPECT_EQ(moved.get(2), 30);
 }
