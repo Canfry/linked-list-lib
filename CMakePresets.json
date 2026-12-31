@@ -1,0 +1,173 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-preset-${presetName}",
+      "cacheVariables": {
+        "CMAKE_C_STANDARD": "11",
+        "CMAKE_CXX_STANDARD": "17",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "LLLIBX_BUILD_TESTS": "ON",
+        "LLLIBX_WARNINGS_AS_ERRORS": "ON",
+        "LLLIBX_ENABLE_ASAN": "OFF",
+        "LLLIBX_ENABLE_UBSAN": "OFF",
+        "LLLIBX_ENABLE_TSAN": "OFF",
+        "LLLIBX_BUILD_BENCHMARKS": "OFF"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "asan",
+      "displayName": "AddressSanitizer",
+      "inherits": "debug",
+      "cacheVariables": {
+        "LLLIBX_ENABLE_ASAN": "ON"
+      }
+    },
+    {
+      "name": "ubsan",
+      "displayName": "UndefinedBehaviorSanitizer",
+      "inherits": "debug",
+      "cacheVariables": {
+        "LLLIBX_ENABLE_UBSAN": "ON"
+      }
+    },
+    {
+      "name": "tsan",
+      "displayName": "ThreadSanitizer",
+      "inherits": "debug",
+      "cacheVariables": {
+        "LLLIBX_ENABLE_TSAN": "ON"
+      }
+    },
+    {
+      "name": "cpp20",
+      "displayName": "C++20 Compatibility",
+      "inherits": "debug",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "20"
+      }
+    },
+    {
+      "name": "cpp23",
+      "displayName": "C++23 Compatibility",
+      "inherits": "debug",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "23"
+      }
+    },
+    {
+      "name": "benchmark",
+      "displayName": "Performance Benchmarks",
+      "inherits": "release",
+      "cacheVariables": {
+        "LLLIBX_BUILD_TESTS": "OFF",
+        "LLLIBX_BUILD_BENCHMARKS": "ON"
+  }
+}
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan"
+    },
+    {
+      "name": "ubsan",
+      "configurePreset": "ubsan"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan"
+    },
+    {
+      "name": "cpp20",
+      "configurePreset": "cpp20"
+    },
+    {
+      "name": "cpp23",
+      "configurePreset": "cpp23"
+    },
+    {
+      "name": "benchmark",
+      "configurePreset": "benchmark"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-base",
+      "hidden": true,
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "debug",
+      "inherits": "test-base",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "release",
+      "inherits": "test-base",
+      "configurePreset": "release"
+    },
+    {
+      "name": "asan",
+      "inherits": "test-base",
+      "configurePreset": "asan"
+    },
+    {
+      "name": "ubsan",
+      "inherits": "test-base",
+      "configurePreset": "ubsan"
+    },
+    {
+      "name": "tsan",
+      "inherits": "test-base",
+      "configurePreset": "tsan"
+    },
+    {
+      "name": "cpp20",
+      "inherits": "test-base",
+      "configurePreset": "cpp20"
+    },
+    {
+      "name": "cpp23",
+      "inherits": "test-base",
+      "configurePreset": "cpp23"
+    }
+  ]
+}

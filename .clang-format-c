@@ -1,0 +1,9 @@
+
+---
+BasedOnStyle: InheritParentConfig
+Language: Cpp
+
+# C pointer alignment
+DerivePointerAlignment: false
+PointerAlignment: Right
+...
