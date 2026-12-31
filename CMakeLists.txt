@@ -70,6 +70,12 @@ include(cmake/CompilerWarnings.cmake)
 include(cmake/Sanitizers.cmake)
 
 # ============================================
+# LLLIBX PRODUCTION LIBRARY
+# ============================================
+
+add_subdirectory(src)
+
+# ============================================
 # LIBRARY
 # ============================================
 

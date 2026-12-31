@@ -64,6 +64,22 @@
       }
     },
     {
+      "name": "c17",
+      "displayName": "C17 Debug",
+      "inherits": "debug",
+      "cacheVariables": {
+        "CMAKE_C_STANDARD": "17"
+      }
+    },
+    {
+      "name": "c23",
+      "displayName": "C23 Debug",
+      "inherits": "debug",
+      "cacheVariables": {
+        "CMAKE_C_STANDARD": "23"
+      }
+    },
+    {
       "name": "cpp20",
       "displayName": "C++20 Compatibility",
       "inherits": "debug",
@@ -110,6 +126,14 @@
       "name": "tsan",
       "configurePreset": "tsan"
     },
+    {
+      "name": "c17",
+      "configurePreset": "c17"
+    },
+    {
+      "name": "c23",
+      "configurePreset": "c23"
+    },  
     {
       "name": "cpp20",
       "configurePreset": "cpp20"
@@ -158,6 +182,16 @@
       "name": "tsan",
       "inherits": "test-base",
       "configurePreset": "tsan"
+    },
+    {
+      "name": "c17",
+      "inherits": "test-base",
+      "configurePreset": "c17"
+    },
+    {
+      "name": "c23",
+      "inherits": "test-base",
+      "configurePreset": "c23"
     },
     {
       "name": "cpp20",
