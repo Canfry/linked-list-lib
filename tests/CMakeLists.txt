@@ -68,3 +68,71 @@ add_test(
     NAME lllibx.integration.version_cpp
     COMMAND lllibx_test_version_cpp
 )
+
+# ============================================
+# SINGLE-HEADER INTEGRATION TESTS
+# ============================================
+
+if(LLLIBX_GENERATE_HEADER)
+
+    function(lllibx_add_single_header_test name)
+
+        set(target "lllibx_test_${name}")
+
+        add_executable(
+            ${target}
+            ${ARGN}
+        )
+
+        add_dependencies(
+            ${target}
+            lllibx_generate_header
+        )
+
+        target_include_directories(
+            ${target}
+            PRIVATE
+                "${LLLIBX_GENERATED_HEADER_DIR}"
+        )
+
+        lllibx_set_project_warnings(${target})
+        lllibx_enable_sanitizers(${target})
+
+        add_test(
+            NAME "lllibx.integration.${name}"
+            COMMAND ${target}
+        )
+
+    endfunction()
+
+    # Pure C
+    lllibx_add_single_header_test(
+        single_header_c
+        integration/single_header_impl.c
+        integration/test_single_header_c.c
+    )
+
+    # Pure C++
+    lllibx_add_single_header_test(
+        single_header_cpp
+        integration/single_header_impl.cpp
+        integration/test_single_header_cpp.cpp
+    )
+
+    # Mixed C and C++
+    lllibx_add_single_header_test(
+        single_header_mixed
+        integration/single_header_impl.c
+        integration/test_single_header_cpp.cpp
+    )
+
+    # Distribution consistency
+    add_test(
+        NAME lllibx.integration.header_reproducible
+        COMMAND
+            "${CMAKE_COMMAND}" -E compare_files
+            "${LLLIBX_GENERATED_HEADER}"
+            "${PROJECT_SOURCE_DIR}/dist/lllibx.h"
+    )
+
+endif()

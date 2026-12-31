@@ -33,6 +33,12 @@ option(
 )
 
 option(
+    LLLIBX_GENERATE_HEADER
+    "Generate the single-header distribution during builds"
+    ${LLLIBX_BUILD_TESTS}
+)
+
+option(
     LLLIBX_BUILD_BENCHMARKS
     "Build llLibX benchmarks"
     OFF
@@ -74,6 +80,14 @@ include(cmake/Sanitizers.cmake)
 # ============================================
 
 add_subdirectory(src)
+
+# ============================================
+# SINGLE-HEADER GENERATION
+# ============================================
+
+if(LLLIBX_GENERATE_HEADER)
+    include(cmake/GenerateHeader.cmake)
+endif()
 
 # ============================================
 # LIBRARY
