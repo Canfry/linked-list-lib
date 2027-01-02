@@ -18,6 +18,8 @@ set(
     "${PROJECT_SOURCE_DIR}/include/lllibx/lllibx.h"
     "${PROJECT_SOURCE_DIR}/include/lllibx/lllibx.hpp"
     "${PROJECT_SOURCE_DIR}/src/version.c"
+    "${PROJECT_SOURCE_DIR}/src/status.c"
+    "${PROJECT_SOURCE_DIR}/src/allocator.c"
     "${PROJECT_SOURCE_DIR}/LICENSE"
 )
 

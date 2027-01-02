@@ -6,7 +6,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 C_HEADER = ROOT / "include" / "lllibx" / "lllibx.h"
 CPP_HEADER = ROOT / "include" / "lllibx" / "lllibx.hpp"
-C_SOURCE = ROOT / "src" / "version.c"
+C_SOURCES = (ROOT / "src" / "version.c",
+            ROOT / "src" / "status.c",
+            ROOT / "src" / "allocator.c",
+)
 LICENSE = ROOT / "LICENSE"
 
 DEFAULT_OUTPUT = ROOT / "dist" / "lllibx.h"
@@ -49,9 +52,10 @@ def generate_header() -> str:
         read_file(CPP_HEADER)
     )
 
-    c_source = remove_local_include(
-        read_file(C_SOURCE)
-    )
+    c_source = "\n\n".join(
+    remove_local_include(read_file(source))
+    for source in C_SOURCES
+)
 
     return "\n\n".join([
         "/*\n"

@@ -5,6 +5,8 @@
 add_library(
     lllibx STATIC
     version.c
+    status.c
+    allocator.c
 )
 
 add_library(

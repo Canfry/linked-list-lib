@@ -136,3 +136,70 @@ if(LLLIBX_GENERATE_HEADER)
     )
 
 endif()
+
+# ============================================
+# STATUS API UNIT TESTS
+# ============================================
+
+add_executable(
+    lllibx_status_tests
+    c/test_status.cpp
+)
+
+target_link_libraries(
+    lllibx_status_tests
+    PRIVATE
+        lllibx::lllibx
+        GTest::gtest_main
+)
+
+lllibx_set_project_warnings(lllibx_status_tests)
+lllibx_enable_sanitizers(lllibx_status_tests)
+
+gtest_discover_tests(lllibx_status_tests)
+
+# ============================================
+# UNKNOWN STATUS - NATIVE C TEST
+# ============================================
+
+add_executable(
+    lllibx_test_status_unknown
+    c/test_status_unknown.c
+)
+
+target_link_libraries(
+    lllibx_test_status_unknown
+    PRIVATE
+        lllibx::lllibx
+)
+
+lllibx_set_project_warnings(lllibx_test_status_unknown)
+lllibx_enable_sanitizers(lllibx_test_status_unknown)
+
+add_test(
+    NAME lllibx.status.unknown
+    COMMAND lllibx_test_status_unknown
+)
+
+# ============================================
+# ELEMENT OPERATIONS TEST
+# ============================================
+
+add_executable(
+    lllibx_test_element_ops
+    c/test_element_ops.c
+)
+
+target_link_libraries(
+    lllibx_test_element_ops
+    PRIVATE
+        lllibx::lllibx
+)
+
+lllibx_set_project_warnings(lllibx_test_element_ops)
+lllibx_enable_sanitizers(lllibx_test_element_ops)
+
+add_test(
+    NAME lllibx.element_ops.callbacks
+    COMMAND lllibx_test_element_ops
+)

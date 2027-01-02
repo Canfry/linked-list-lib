@@ -34,6 +34,7 @@ SOFTWARE.
  * VERSION
  * ============================================ */
 
+#include <stddef.h>
 #define LLLIBX_VERSION_MAJOR 0
 #define LLLIBX_VERSION_MINOR 1
 #define LLLIBX_VERSION_PATCH 0
@@ -56,6 +57,64 @@ extern "C" {
  * @note The caller must not modify or free the returned string.
  */
 const char *llx_version_string(void);
+
+/**
+ * @brief Implements status code to handle error.
+ *
+ * @return A numerical status code.
+ *
+ * @note The caller will have explicit error message if something goes wrong.
+ */
+typedef enum {
+    LLX_OK = 0,
+    LLX_INVALID_ARGUMENT = 1,
+    LLX_OUT_OF_MEMORY = 2,
+    LLX_OUT_OF_RANGE = 3,
+    LLX_EMPTY = 4,
+    LLX_NOT_FOUND = 5,
+    LLX_OVERFLOW = 6,
+    LLX_COPY_FAILED = 7
+} llx_status;
+
+const char *llx_status_string(llx_status status);
+
+/**
+ * @brief Declare callback types functions.
+ *
+ * @return status code, int, void.
+ *
+ * @note The caller can supplies these callbacks, and the library invokes them.
+ */
+typedef llx_status (*llx_copy_fn)(void *destination, const void *source, void *context);
+typedef void (*llx_destroy_fn)(void *data, void *context);
+typedef int (*llx_compare_fn)(const void *lhs, const void *rhs, void *context);
+
+typedef struct {
+    size_t element_size;
+    llx_copy_fn copy;
+    llx_destroy_fn destroy;
+    llx_compare_fn compare;
+    void *context;
+} llx_element_ops;
+
+
+/**
+ * @brief Memory allocation system through function pointers and struc.
+ *
+ *
+ * @note Custom allocation system not depending on malloc() and free().
+ */
+
+typedef void *(*llx_allocate_fn)(size_t size, void *context);
+typedef void (*llx_deallocate_fn)(void *pointer, void *context);
+
+typedef struct {
+    llx_allocate_fn allocate;
+    llx_deallocate_fn deallocate;
+    void *context;
+} llx_allocator;
+
+llx_allocator llx_allocator_default(void);
 
 #ifdef __cplusplus
 }
@@ -94,6 +153,58 @@ inline std::string_view version() noexcept {
 
 const char *llx_version_string(void) {
     return LLLIBX_VERSION_STRING;
+}
+
+const char *llx_status_string(llx_status status) {
+    switch (status) {
+    case LLX_OK:
+        return "Success";
+    case LLX_INVALID_ARGUMENT:
+        return "Invalid argument";
+    case LLX_OUT_OF_MEMORY:
+        return "Out of memory";
+    case LLX_OUT_OF_RANGE:
+        return "Index out of range";
+    case LLX_EMPTY:
+        return "List is empty";
+    case LLX_NOT_FOUND:
+        return "Value not found";
+    case LLX_OVERFLOW:
+        return "Overflow";
+    case LLX_COPY_FAILED:
+        return "Copy failed";
+    default:
+        return "Unknown status";
+    }
+}
+
+#include <stdlib.h>
+
+
+static void *llx_default_allocate(size_t size, void *context) {
+    (void)context;
+
+    if (size == 0) {
+        return NULL;
+    }
+
+    return malloc(size);
+}
+
+static void llx_default_deallocate(void *pointer, void *context) {
+    (void)context;
+
+    free(pointer);
+}
+
+llx_allocator llx_allocator_default(void) {
+    llx_allocator allocator;
+
+    allocator.allocate = llx_default_allocate;
+    allocator.deallocate = llx_default_deallocate;
+    allocator.context = NULL;
+
+    return allocator;
 }
 
 #endif /* LLLIBX_IMPLEMENTATION_INCLUDED */
