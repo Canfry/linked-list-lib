@@ -203,3 +203,24 @@ add_test(
     NAME lllibx.element_ops.callbacks
     COMMAND lllibx_test_element_ops
 )
+
+# ============================================
+# ALLOCATOR UNIT TESTS
+# ============================================
+
+add_executable(
+    lllibx_allocator_tests
+    c/test_allocator.cpp
+)
+
+target_link_libraries(
+    lllibx_allocator_tests
+    PRIVATE
+        lllibx::lllibx
+        GTest::gtest_main
+)
+
+lllibx_set_project_warnings(lllibx_allocator_tests)
+lllibx_enable_sanitizers(lllibx_allocator_tests)
+
+gtest_discover_tests(lllibx_allocator_tests)
